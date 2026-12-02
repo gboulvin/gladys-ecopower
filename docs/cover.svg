@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b6b4d"/>
+      <stop offset="1" stop-color="#14a37f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- price curve, one bar per hour -->
+  <g fill="#ffffff" fill-opacity="0.18">
+    <rect x="60" y="300" width="36" height="150" rx="6"/>
+    <rect x="106" y="270" width="36" height="180" rx="6"/>
+    <rect x="152" y="330" width="36" height="120" rx="6"/>
+    <rect x="198" y="360" width="36" height="90" rx="6"/>
+    <rect x="244" y="380" width="36" height="70" rx="6"/>
+    <rect x="290" y="340" width="36" height="110" rx="6"/>
+    <rect x="336" y="290" width="36" height="160" rx="6"/>
+    <rect x="382" y="240" width="36" height="210" rx="6"/>
+    <rect x="428" y="260" width="36" height="190" rx="6"/>
+    <rect x="474" y="320" width="36" height="130" rx="6"/>
+    <rect x="520" y="370" width="36" height="80" rx="6"/>
+    <rect x="566" y="350" width="36" height="100" rx="6"/>
+    <rect x="612" y="300" width="36" height="150" rx="6"/>
+    <rect x="658" y="330" width="36" height="120" rx="6"/>
+    <rect x="704" y="310" width="36" height="140" rx="6"/>
+  </g>
+  <!-- lightning bolt -->
+  <polygon points="150,70 100,170 138,170 122,240 190,140 150,140 172,70" fill="#ffd23f"/>
+  <text x="230" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">Ecopower</text>
+  <text x="234" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#e8fff6">Dynamic prices · Belgium</text>
+  <rect x="60" y="458" width="680" height="6" rx="3" fill="#ffd23f"/>
+</svg>

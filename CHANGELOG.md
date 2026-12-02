@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Ecopower integration, created from the Gladys JavaScript template.
+- Tariff device: consumption price, injection price and next-hour price in EUR/kWh, from the ENTSO-E Belgian day-ahead prices (indicative: factor, margin and VAT are configurable).
+- Scene triggers: market price turns negative, a cheap period starts, tomorrow's prices are published.
+- Scene actions: refresh the prices, find the cheapest window.
+- Dashboard widget with live prices, a 24 h chart, the cheapest two hours and a refresh button.
+- "Test the connection" button in the configuration, manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- Declared as a cloud, Belgium-only integration (`countries: ["BE"]`, Gladys 5.3.0 or later).
+
+### Removed
+
+- The template's demonstration devices, weather provider and demo scene entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ecopower/commits/main
