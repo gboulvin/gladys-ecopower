@@ -1,30 +1,23 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. This module provides the defaults and normalizes the object
+// received from the SDK, so the rest of the code never deals with `undefined`.
 // -----------------------------------------------------------------------------
 
 // Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+// `config_schema` of the manifest (checked by test/manifest.test.js).
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  entsoe_token: '',
+  vat: 6, // percent
+  price_factor: 1, // multiplier applied to the spot price
+  margin: 0, // c€/kWh added to the (scaled) spot price, before VAT
+  injection_fee: 0, // c€/kWh taken off the spot price when injecting
+  cheap_threshold: 10, // c€/kWh (VAT included): "cheap" at or below
+};
+
+const number = (value, fallback) => {
+  const parsed = Number(value ?? fallback);
+  return Number.isFinite(parsed) ? parsed : fallback;
 };
 
 /**
@@ -33,13 +26,11 @@ export const DEFAULT_CONFIG = {
  */
 export function normalizeConfig(raw = {}) {
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    entsoe_token: String(raw.entsoe_token ?? '').trim(),
+    vat: number(raw.vat, DEFAULT_CONFIG.vat),
+    price_factor: number(raw.price_factor, DEFAULT_CONFIG.price_factor),
+    margin: number(raw.margin, DEFAULT_CONFIG.margin),
+    injection_fee: number(raw.injection_fee, DEFAULT_CONFIG.injection_fee),
+    cheap_threshold: number(raw.cheap_threshold, DEFAULT_CONFIG.cheap_threshold),
   };
 }
