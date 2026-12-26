@@ -90,14 +90,15 @@ export async function refreshPrices(
   }
 }
 
+// Built once: each Intl.DateTimeFormat holds native memory the GC does not
+// see, so creating one per call (here per slot) makes the container grow
+// until it is killed.
+const BRUSSELS_DAY_FORMAT = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' });
+
 function tomorrowSummary(state, config, now) {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(now);
+  const today = BRUSSELS_DAY_FORMAT.format(now);
   const prices = state.slots
-    .filter(
-      (slot) =>
-        new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(slot.start) >
-        today,
-    )
+    .filter((slot) => BRUSSELS_DAY_FORMAT.format(slot.start) > today)
     .map((slot) => ({ start: slot.start, price: consumptionPrice(slot.price, config) }));
   const cheapest = prices.reduce((a, b) => (b.price < a.price ? b : a));
   return {
